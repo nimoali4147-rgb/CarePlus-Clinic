@@ -136,31 +136,41 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-8">
+    
       {/* Top Banner / Welcome */}
-      <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-sky-800 via-sky-900 to-slate-900 p-8 text-white shadow-xl shadow-sky-950/10 lg:flex-row lg:items-center">
-        <div>
-          <span className="inline-block rounded-full bg-sky-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-200 border border-sky-400/30">
+      <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-gradient-to-r from-rose-950 via-rose-900 to-rose-800 p-8 text-white shadow-xl shadow-rose-950/20 lg:flex-row lg:items-center lg:p-10">
+        {/* Decorative background */}
+        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[35px] border-white/5" />
+        <div className="pointer-events-none absolute -bottom-32 right-1/3 h-64 w-64 rounded-full bg-amber-300/10 blur-3xl" />
+
+        <div className="relative z-10 max-w-2xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-200">
+            <Sparkles className="h-4 w-4" />
             Real-Time System Overview
           </span>
-          <h2 className="mt-2 text-2xl md:text-3xl font-black tracking-tight text-white">
+
+          <h2 className="mt-5 text-2xl font-black leading-tight tracking-tight text-white md:text-3xl lg:text-4xl">
             Welcome to CarePlus Control Center
           </h2>
-          <p className="mt-2 text-sm text-sky-100/90 max-w-xl">
-            Live clinical operational data synced directly with Firestore. Manage medical specialists, patient appointments, and schedules.
+
+          <p className="mt-4 max-w-xl text-sm leading-7 text-rose-100 md:text-base">
+            Live clinical operational data synced directly with Firestore.
+            Manage medical specialists, patient appointments, and schedules.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="relative z-10 flex flex-wrap items-center gap-3">
           <Link
             to="/admin/doctors/new"
-            className="flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-sky-500/25 hover:bg-sky-400 transition"
+            className="flex items-center gap-2 rounded-xl bg-amber-200 px-5 py-3.5 text-sm font-bold text-rose-950 shadow-lg shadow-black/10 transition hover:bg-amber-200"
           >
             <UserPlus className="h-4 w-4" />
             Add New Doctor
           </Link>
+
           <Link
             to="/admin/appointments"
-            className="flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-xs font-bold text-white backdrop-blur-md hover:bg-white/20 transition border border-white/15"
+            className="flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
           >
             <CalendarCheck className="h-4 w-4" />
             Manage Appointments

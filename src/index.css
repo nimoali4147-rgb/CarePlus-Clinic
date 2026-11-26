@@ -128,3 +128,337 @@
     @apply font-sans;
     }
 }
+/* CarePlus Royal Burgundy design system — shared across every route */
+:root {
+  color-scheme: light;
+  --cp-primary: #3b0d1f;
+  --cp-secondary: #5c142e;
+  --cp-accent: #7a1e3a;
+  --cp-gold: #d4a85f;
+  --cp-bg: #fbf4f4;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #fff9f8;
+  --cp-text: #35121f;
+  --cp-muted: #806b73;
+  --cp-border: #ead9dd;
+  --cp-sidebar: #3b0d1f;
+  --cp-shadow: 0 12px 32px rgba(59, 13, 31, .07);
+  --background: #fbf4f4;
+  --foreground: #35121f;
+  --card: #ffffff;
+  --card-foreground: #35121f;
+  --popover: #ffffff;
+  --popover-foreground: #35121f;
+  --primary: #5c142e;
+  --primary-foreground: #ffffff;
+  --secondary: #f5e9ec;
+  --secondary-foreground: #5c142e;
+  --muted: #f7eef0;
+  --muted-foreground: #806b73;
+  --accent: #f3e2e6;
+  --accent-foreground: #5c142e;
+  --border: #ead9dd;
+  --input: #ead9dd;
+  --ring: #a34b66;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #240915;
+  --cp-surface: #35101f;
+  --cp-surface-soft: #401427;
+  --cp-text: #fff7f5;
+  --cp-muted: #d0b8bf;
+  --cp-border: #613044;
+  --cp-sidebar: #200713;
+  --cp-shadow: 0 14px 34px rgba(0, 0, 0, .22);
+  --background: #240915;
+  --foreground: #fff7f5;
+  --card: #35101f;
+  --card-foreground: #fff7f5;
+  --popover: #35101f;
+  --popover-foreground: #fff7f5;
+  --primary: #b94d6d;
+  --primary-foreground: #ffffff;
+  --secondary: #4a1b2d;
+  --secondary-foreground: #fff7f5;
+  --muted: #401427;
+  --muted-foreground: #d0b8bf;
+  --accent: #552237;
+  --accent-foreground: #fff7f5;
+  --border: #613044;
+  --input: #613044;
+  --ring: #d4a85f;
+}
+
+html, body, #root { min-height: 100%; }
+body { background: var(--cp-bg); color: var(--cp-text); transition: background-color .2s ease, color .2s ease; }
+.careplus-theme-toggle { color: var(--cp-secondary); background: var(--cp-surface); border-color: var(--cp-border); }
+.careplus-theme-toggle:hover { background: var(--cp-surface-soft); border-color: var(--cp-gold); }
+
+/* Map the existing Tailwind utility classes to the brand without rewriting working components. */
+.bg-white, .bg-white\/95 { background-color: var(--cp-surface) !important; }
+.bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/60 { background-color: var(--cp-bg) !important; }
+.bg-slate-100, .bg-slate-100\/90 { background-color: var(--cp-surface-soft) !important; }
+.bg-slate-200 { background-color: var(--cp-border) !important; }
+.text-slate-900, .text-slate-800, .text-slate-700 { color: var(--cp-text) !important; }
+.text-slate-600, .text-slate-500, .text-slate-400 { color: var(--cp-muted) !important; }
+.border-slate-100, .border-slate-200, .border-slate-200\/80 { border-color: var(--cp-border) !important; }
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: var(--cp-border) !important; }
+.hover\:bg-slate-50:hover, .hover\:bg-slate-50\/70:hover, .hover\:bg-slate-50\/80:hover { background-color: var(--cp-surface-soft) !important; }
+.hover\:bg-slate-100:hover { background-color: var(--cp-surface-soft) !important; }
+
+/* All former blue/sky/purple brand accents become burgundy. */
+.bg-sky-700, .bg-sky-800, .bg-sky-900, .bg-sky-600, .bg-purple-600, .bg-purple-700 { background-color: var(--cp-secondary) !important; }
+.bg-sky-50, .bg-sky-100, .bg-purple-50, .bg-purple-100 { background-color: color-mix(in srgb, var(--cp-accent) 9%, var(--cp-surface)) !important; }
+.text-sky-900, .text-sky-800, .text-sky-700, .text-sky-600, .text-sky-500, .text-purple-700, .text-purple-600 { color: var(--cp-secondary) !important; }
+.border-sky-100, .border-sky-200, .border-sky-300, .border-purple-200 { border-color: var(--cp-border) !important; }
+.hover\:bg-sky-800:hover, .hover\:bg-sky-700:hover, .hover\:bg-sky-100:hover, .hover\:bg-purple-100:hover { background-color: var(--cp-accent) !important; }
+.hover\:text-sky-700:hover, .hover\:text-sky-800:hover { color: var(--cp-accent) !important; }
+.focus\:border-sky-600:focus { border-color: var(--cp-accent) !important; }
+.shadow-sky-700\/20, .shadow-sky-600\/20 { --tw-shadow-color: rgba(59, 13, 31, .18) !important; }
+
+/* Dark theme: cards stay visibly distinct from the canvas; text is never left dark on dark. */
+html[data-theme="dark"] body { background: var(--cp-bg); color: var(--cp-text); }
+html[data-theme="dark"] .bg-white, html[data-theme="dark"] .bg-white\/95 { background-color: var(--cp-surface) !important; }
+html[data-theme="dark"] .bg-slate-50, html[data-theme="dark"] .bg-slate-50\/50, html[data-theme="dark"] .bg-slate-50\/60,
+html[data-theme="dark"] .bg-slate-100, html[data-theme="dark"] .bg-slate-100\/90 { background-color: var(--cp-surface-soft) !important; }
+html[data-theme="dark"] .text-slate-900, html[data-theme="dark"] .text-slate-800, html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-slate-600 { color: var(--cp-text) !important; }
+html[data-theme="dark"] .text-slate-500, html[data-theme="dark"] .text-slate-400 { color: var(--cp-muted) !important; }
+html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select {
+  color: var(--cp-text); background-color: var(--cp-surface-soft); border-color: var(--cp-border);
+}
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: #b99da6; }
+html[data-theme="dark"] option { background: #35101f; color: #fff7f5; }
+html[data-theme="dark"] .bg-gradient-to-r.from-sky-900,
+html[data-theme="dark"] .from-sky-900 { --tw-gradient-from: #3b0d1f var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(59 13 31 / 0) var(--tw-gradient-to-position) !important; }
+html[data-theme="dark"] .via-sky-800 { --tw-gradient-via: #5c142e var(--tw-gradient-via-position) !important; }
+html[data-theme="dark"] .to-indigo-900 { --tw-gradient-to: #240915 var(--tw-gradient-to-position) !important; }
+
+/* Replace dashboard sidebars with the same brand burgundy in both themes. */
+.bg-slate-900 { background-color: var(--cp-sidebar) !important; }
+.bg-slate-800, .hover\:bg-slate-800:hover, .hover\:bg-slate-800\/60:hover { background-color: #551b30 !important; }
+.bg-sky-900, .hover\:bg-sky-900:hover, .hover\:bg-sky-900\/60:hover { background-color: #551b30 !important; }
+html[data-theme="dark"] .bg-slate-900 { background-color: #200713 !important; }
+
+/* Keep status semantics subtle and readable; these are not brand accent colors. */
+.rounded-full.bg-emerald-100, .bg-emerald-100 { background-color: #e5f3e9 !important; }
+.text-emerald-800, .text-emerald-700 { color: #23633c !important; }
+.rounded-full.bg-amber-100, .bg-amber-100 { background-color: #fff0d5 !important; }
+.text-amber-800, .text-amber-700 { color: #87520b !important; }
+.rounded-full.bg-rose-100, .bg-rose-100 { background-color: #f9e4e8 !important; }
+.text-rose-800, .text-rose-700 { color: #8b2440 !important; }
+html[data-theme="dark"] .bg-emerald-100 { background-color: #244a35 !important; }
+html[data-theme="dark"] .text-emerald-800, html[data-theme="dark"] .text-emerald-700 { color: #b8e2c5 !important; }
+html[data-theme="dark"] .bg-amber-100 { background-color: #59401e !important; }
+html[data-theme="dark"] .text-amber-800, html[data-theme="dark"] .text-amber-700 { color: #f4d59a !important; }
+html[data-theme="dark"] .bg-rose-100 { background-color: #592337 !important; }
+html[data-theme="dark"] .text-rose-800, html[data-theme="dark"] .text-rose-700 { color: #f0b7c5 !important; }
+
+/* Brand focus and selection states */
+::selection { background: #e8c4cd; color: #3b0d1f; }
+:focus-visible { outline-color: var(--cp-gold); }
+
+/* Finish replacing legacy blue/purple styling with the CarePlus burgundy identity. */
+.text-sky-100, .text-sky-200, .text-sky-300, .text-sky-400,
+.text-purple-400, .text-purple-500, .text-purple-600, .text-purple-700 { color: #e8c4cd !important; }
+.border-sky-800, .border-sky-900, .border-purple-600 { border-color: #71384b !important; }
+.bg-blue-50, .bg-blue-100 { background-color: #f3e2e7 !important; }
+.text-blue-800, .text-blue-700, .text-blue-600 { color: #651b35 !important; }
+html[data-theme="dark"] .bg-blue-50, html[data-theme="dark"] .bg-blue-100 { background-color: #552237 !important; }
+html[data-theme="dark"] .text-blue-800, html[data-theme="dark"] .text-blue-700, html[data-theme="dark"] .text-blue-600 { color: #f0c7d1 !important; }
+.bg-gradient-to-r.from-sky-900 { --tw-gradient-from: #3b0d1f var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(59 13 31 / 0) var(--tw-gradient-to-position) !important; }
+.via-sky-800 { --tw-gradient-via: #5c142e var(--tw-gradient-via-position) !important; }
+.to-indigo-900 { --tw-gradient-to: #7a1e3a var(--tw-gradient-to-position) !important; }
+.bg-sky-950, .bg-sky-900 { background-color: var(--cp-sidebar) !important; }
+.border-sky-600, .border-sky-400, .border-sky-300, .border-sky-200\/60 { border-color: var(--cp-accent) !important; }
+.text-sky-950 { color: var(--cp-primary) !important; }
+.bg-gray-50 { background-color: var(--cp-bg) !important; }
+.text-gray-900, .text-gray-800 { color: var(--cp-text) !important; }
+.text-gray-500, .text-gray-400 { color: var(--cp-muted) !important; }
+.border-gray-100, .border-gray-300 { border-color: var(--cp-border) !important; }
+.from-sky-800, .from-sky-900 { --tw-gradient-from: #3b0d1f var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(59 13 31 / 0) var(--tw-gradient-to-position) !important; }
+.via-sky-900 { --tw-gradient-via: #5c142e var(--tw-gradient-via-position) !important; }
+.to-slate-900 { --tw-gradient-to: #240915 var(--tw-gradient-to-position) !important; }
+.to-blue-50 { --tw-gradient-to: #fbf4f4 var(--tw-gradient-to-position) !important; }
+html[data-theme="dark"] .bg-gray-50 { background-color: var(--cp-surface-soft) !important; }
+html[data-theme="dark"] .text-gray-900, html[data-theme="dark"] .text-gray-800 { color: var(--cp-text) !important; }
+html[data-theme="dark"] .text-gray-500, html[data-theme="dark"] .text-gray-400 { color: var(--cp-muted) !important; }
+
+/* Editorial headings give the clinic brand a calm, premium character. */
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.015em; }
+.bg-gray-100 { background-color: var(--cp-surface-soft) !important; }
+.border-slate-800, .border-slate-700, .border-sky-900 { border-color: #71384b !important; }
+aside.bg-slate-900 .text-slate-400, aside.bg-slate-900 .text-slate-300 { color: #e8c4cd !important; }
+html[data-theme="dark"] aside.bg-slate-900 .text-slate-400, html[data-theme="dark"] aside.bg-slate-900 .text-slate-300 { color: #e8c4cd !important; }
+html[data-theme="dark"] .from-sky-50 { --tw-gradient-from: #240915 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(36 9 21 / 0) var(--tw-gradient-to-position) !important; }
+html[data-theme="dark"] .via-slate-50 { --tw-gradient-via: #35101f var(--tw-gradient-via-position) !important; }
+html[data-theme="dark"] .to-blue-50 { --tw-gradient-to: #401427 var(--tw-gradient-to-position) !important; }
+
+
+/* === CarePlus layout refinement: Royal Burgundy === */
+:root {
+  --cp-primary: #3b0d1f;
+  --cp-secondary: #5c142e;
+  --cp-accent: #7a1e3a;
+  --cp-gold: #d4a85f;
+  --cp-bg: #fbf4f4;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #fff9f8;
+  --cp-text: #35121f;
+  --cp-muted: #806b73;
+  --cp-border: #ead9dd;
+}
+html[data-theme="dark"] {
+  --cp-bg: #240915;
+  --cp-surface: #35101f;
+  --cp-surface-soft: #401427;
+  --cp-text: #fff7f5;
+  --cp-muted: #d0b8bf;
+  --cp-border: #613044;
+}
+.cp-public-navbar {
+  color: #fff7f5;
+  background: #3b0d1f;
+  border-bottom: 1px solid rgba(232,198,206,.18);
+  box-shadow: 0 8px 24px rgba(25,4,12,.12);
+}
+.cp-public-link {
+  color: #fff4f5;
+  font-size: .875rem;
+  font-weight: 650;
+  transition: color .18s ease;
+}
+.cp-public-link:hover { color: #e5bd78; }
+.cp-nav-outline {
+  display:inline-flex; align-items:center; gap:.5rem; border:1px solid rgba(255,255,255,.32);
+  border-radius:999px; padding:.6rem 1rem; color:#fff7f5; font-size:.8rem; font-weight:700;
+}
+.cp-nav-outline:hover { background:rgba(255,255,255,.1); border-color:#d4a85f; }
+.cp-nav-primary {
+  display:inline-flex; align-items:center; justify-content:center; border-radius:999px;
+  padding:.65rem 1.1rem; background:#d4a85f; color:#35121f; font-size:.8rem; font-weight:800;
+}
+.cp-nav-primary:hover { background:#e5bd78; }
+.cp-hero-primary {
+  display:inline-flex; align-items:center; justify-content:center; gap:.6rem; border-radius:999px;
+  padding:.9rem 1.5rem; background:#d4a85f; color:#35121f; font-size:.875rem; font-weight:800;
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.cp-hero-primary:hover { background:#e5bd78; transform:translateY(-1px); }
+.cp-hero-secondary {
+  display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55);
+  border-radius:999px; padding:.9rem 1.5rem; color:#fff7f5; font-size:.875rem; font-weight:750;
+  background:rgba(59,13,31,.25); backdrop-filter:blur(8px);
+}
+.cp-hero-secondary:hover { background:rgba(255,255,255,.12); }
+.cp-home-hero { background:#3b0d1f; }
+.cp-home-hero video { background:#3b0d1f; }
+.cp-welcome-banner {
+  background:linear-gradient(115deg,#3b0d1f 0%,#5c142e 58%,#7a1e3a 100%);
+  color:#fff7f5;
+  border:1px solid rgba(212,168,95,.22);
+}
+.cp-footer {
+  width:100%;
+  margin-left:0 !important;
+  color:#fff7f5;
+  background:#3b0d1f;
+  border-top:1px solid rgba(232,198,206,.18);
+}
+.cp-portal { background:var(--cp-bg); color:var(--cp-text); }
+.cp-portal-header {
+  color:var(--cp-text);
+  background:var(--cp-surface);
+  border-color:var(--cp-border);
+}
+.cp-portal-main { color:var(--cp-text); }
+.cp-muted { color:var(--cp-muted); }
+.cp-eyebrow {
+  display:inline-flex; border:1px solid rgba(122,30,58,.2); border-radius:999px;
+  padding:.45rem .85rem; background:rgba(122,30,58,.07); color:#7a1e3a;
+  font-size:.7rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase;
+}
+html[data-theme="dark"] .cp-eyebrow { color:#f0c7d1; background:#4a1b2d; border-color:#71384b; }
+.cp-section-title { color:var(--cp-text); font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.9rem,3vw,2.65rem); font-weight:700; line-height:1.15; }
+.cp-feature-card, .cp-step-card {
+  border:1px solid var(--cp-border); border-radius:1.4rem; padding:1.5rem;
+  background:var(--cp-surface); color:var(--cp-text); box-shadow:var(--cp-shadow);
+}
+.cp-feature-icon {
+  display:inline-flex; height:2.8rem; width:2.8rem; align-items:center; justify-content:center;
+  border-radius:1rem; background:#f5e5e9; color:#651b32;
+}
+html[data-theme="dark"] .cp-feature-icon { background:#552237; color:#f4d8df; }
+.cp-process-section { background:color-mix(in srgb,var(--cp-secondary) 5%,var(--cp-bg)); border-top:1px solid var(--cp-border); border-bottom:1px solid var(--cp-border); }
+.cp-inline-cta { display:inline-flex; align-items:center; gap:.55rem; color:#7a1e3a; font-weight:800; font-size:.9rem; }
+html[data-theme="dark"] .cp-inline-cta { color:#f0c7d1; }
+.cp-home-cta { background:linear-gradient(115deg,#3b0d1f,#651b32 65%,#7a1e3a); border:1px solid rgba(212,168,95,.35); }
+
+/* Portal text and form controls keep readable contrast in both themes. */
+html[data-theme="dark"] .text-sky-900, html[data-theme="dark"] .text-sky-800,
+html[data-theme="dark"] .text-sky-700, html[data-theme="dark"] .text-sky-600,
+html[data-theme="dark"] .text-purple-700, html[data-theme="dark"] .text-purple-600 {
+  color:#f2cbd5 !important;
+}
+html[data-theme="dark"] .text-gray-900, html[data-theme="dark"] .text-gray-800,
+html[data-theme="dark"] .text-zinc-900, html[data-theme="dark"] .text-neutral-900 {
+  color:var(--cp-text) !important;
+}
+html[data-theme="dark"] .bg-white, html[data-theme="dark"] .bg-white\/95,
+html[data-theme="dark"] .bg-white\/90 { background-color:var(--cp-surface) !important; }
+html[data-theme="dark"] .border-white\/10, html[data-theme="dark"] .border-white\/20 {
+  border-color:var(--cp-border) !important;
+}
+html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select {
+  color:var(--cp-text) !important; background:var(--cp-surface-soft) !important; border-color:var(--cp-border) !important;
+}
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color:#c5aab3 !important; }
+html[data-theme="dark"] option { background:#35101f; color:#fff7f5; }
+html[data-theme="dark"] .text-black { color:var(--cp-text) !important; }
+html[data-theme="dark"] .hover\\:bg-white:hover { background:#4a1b2d !important; }
+html[data-theme="dark"] .hover\\:text-slate-900:hover { color:#fff7f5 !important; }
+.cp-portal .rounded-3xl, .cp-portal .rounded-2xl { border-color:var(--cp-border); }
+.cp-portal button:disabled { opacity:.65; cursor:not-allowed; }
+@media (max-width: 640px) {
+  .cp-home-hero { min-height:560px; }
+  .cp-home-hero h1 { font-size:2.8rem; }
+}
+
+.cp-public-navbar .careplus-theme-toggle {
+  color:#fff7f5 !important;
+  background:rgba(255,255,255,.08) !important;
+  border-color:rgba(255,255,255,.24) !important;
+}
+.cp-public-navbar .careplus-theme-toggle:hover {
+  background:rgba(255,255,255,.15) !important;
+  border-color:#d4a85f !important;
+}
+.cp-portal-header .careplus-theme-toggle {
+  color:var(--cp-secondary) !important;
+  background:var(--cp-surface) !important;
+  border-color:var(--cp-border) !important;
+}
+html[data-theme="dark"] .cp-portal-header .careplus-theme-toggle {
+  color:#f5dce3 !important;
+}
+
+.cp-about-hero, .cp-contact-hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(212,168,95,.12), transparent 28%),
+    linear-gradient(135deg, color-mix(in srgb,var(--cp-secondary) 5%,var(--cp-bg)), var(--cp-bg));
+  border-bottom:1px solid var(--cp-border);
+}
+.cp-about-primary {
+  display:inline-flex; align-items:center; gap:.55rem; border-radius:999px; padding:.85rem 1.2rem;
+  background:#5c142e; color:#fff7f5; font-size:.85rem; font-weight:800;
+}
+.cp-about-primary:hover { background:#7a1e3a; }
+.cp-about-secondary {
+  display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--cp-border);
+  border-radius:999px; padding:.85rem 1.2rem; color:var(--cp-text); background:var(--cp-surface);
+  font-size:.85rem; font-weight:750;
+}
+.cp-about-secondary:hover { border-color:#b17b83; background:var(--cp-surface-soft); }
+html[data-theme="dark"] .cp-about-primary { background:#8a3450; color:#fff7f5; }

@@ -93,30 +93,34 @@ export default function PatientDashboard() {
 
         <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8 space-y-8">
           {/* Welcome Banner */}
-          <div className="rounded-3xl bg-gradient-to-r from-sky-900 via-sky-800 to-indigo-900 p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold text-sky-200 backdrop-blur-md mb-3 border border-white/10">
-                Patient Medical Portal
-              </span>
-              <h1 className="text-3xl font-black tracking-tight">
-                Welcome, {patientName}
-              </h1>
-              <p className="text-sm text-sky-100 mt-1 max-w-xl leading-relaxed">
-                Access your consultation schedule, track appointment confirmations, and view clinical history.
-              </p>
-            </div>
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-950 via-rose-900 to-rose-800 p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
 
-            <div className="flex gap-3">
-              <Link
-                to="/doctors"
-                className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-black text-sky-900 shadow-md hover:bg-sky-50 transition"
-              >
-                <PlusCircle className="h-4 w-4 text-sky-600" />
-                Book New Visit
-              </Link>
-            </div>
+          <div className="relative z-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold text-rose-100 backdrop-blur-md mb-3 border border-white/20">
+              Patient Medical Portal
+            </span>
+
+            <h1 className="text-3xl font-black tracking-tight text-white">
+              Welcome, {patientName}
+            </h1>
+
+            <p className="text-sm text-rose-100 mt-2 max-w-xl leading-relaxed">
+              Access your consultation schedule, track appointment confirmations, and view clinical history.
+            </p>
           </div>
 
+          <div className="relative z-10 flex gap-3">
+            <Link
+              to="/doctors"
+              className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs font-black text-rose-950 shadow-md hover:bg-rose-50 transition"
+            >
+              <PlusCircle className="h-4 w-4 text-rose-800" />
+              Book New Visit
+            </Link>
+          </div>
+
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/5 blur-3xl" />
+        </div>
           {/* KPI Stat Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
