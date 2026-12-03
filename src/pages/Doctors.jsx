@@ -13,7 +13,7 @@ import sar from "../assets/photos/sar.png";
 import moh from "../assets/photos/moh.png";
 import der from "../assets/photos/der.png";
 import neu from "../assets/photos/neu.png";
-import gyn from "../assets/photos/gyn.png";
+import gyn from "../assets/photos/Gyn.png";
 import sur from "../assets/photos/sur.png";
 import op from "../assets/photos/op.png";
 
