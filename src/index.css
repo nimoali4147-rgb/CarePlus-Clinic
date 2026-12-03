@@ -417,8 +417,13 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme
 html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color:#c5aab3 !important; }
 html[data-theme="dark"] option { background:#35101f; color:#fff7f5; }
 html[data-theme="dark"] .text-black { color:var(--cp-text) !important; }
-html[data-theme="dark"] .hover\\:bg-white:hover { background:#4a1b2d !important; }
-html[data-theme="dark"] .hover\\:text-slate-900:hover { color:#fff7f5 !important; }
+html[data-theme="dark"] .hover\:bg-white:hover {
+  background: #4a1b2d !important;
+}
+
+html[data-theme="dark"] .hover\:text-slate-900:hover {
+  color: #fff7f5 !important;
+}
 .cp-portal .rounded-3xl, .cp-portal .rounded-2xl { border-color:var(--cp-border); }
 .cp-portal button:disabled { opacity:.65; cursor:not-allowed; }
 @media (max-width: 640px) {
