@@ -83,15 +83,15 @@ src/
 
 ### 🏠 Home Page
 
-![Home Page](./src/assets/photos/hom.png)
+![Home Page](./src/assets/hom.png)
 
 ### 👨‍⚕️ Doctors Directory
 
-![Doctors Page](./src/assets/photos/do.png)
+![Doctors Page](./src/assets/doc.png)
 
 ### 📅 Schedule Management
 
-![Admin Dashboard](./src/assets/photos/image.png)
+![Admin Dashboard](./src/assets/image.png)
 
 ### 1. Clone the repository
 
